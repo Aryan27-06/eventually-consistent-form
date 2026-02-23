@@ -16,3 +16,9 @@ How it works:
 Run locally:
 npm install
 node index.js
+
+## Concepts Demonstrated
+- Eventual Consistency
+- Polling Mechanism
+- Async Processing
+- Unique Request Tracking using UUID
