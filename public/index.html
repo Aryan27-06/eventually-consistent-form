@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventually Consistent Form</title>
+  </head>
+  <body>
+    <h2>Enter Your Name</h2>
+
+    <form id="myForm">
+      <input type="text" name="name" placeholder="Enter Name" required />
+      <button type="submit">Submit</button>
+    </form>
+
+
+
+
+
+<p id="status"></p>
+
+    <script>
+      const form = document.getElementById("myForm");
+      const statusText = document.getElementById("status");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const name = form.name.value;
+
+        const response = await fetch("/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name }),
+        });
+
+        const data = await response.json();
+        const id = data.id;
+
+        statusText.innerText = "Processing...";
+
+        const interval = setInterval(async () => {
+          const res = await fetch(`/status/${id}`);
+          const result = await res.json();
+
+          if (result.status === "completed") {
+            statusText.innerText = "Completed ✅";
+            clearInterval(interval);
+          }
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
